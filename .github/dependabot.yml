@@ -15,3 +15,13 @@ updates:
     labels:
       - 'dependencies'
     open-pull-requests-limit: 5
+    ignore:
+      # lucide-react v1 renamed/removed brand icons (e.g. "github") — breaks build
+      - dependency-name: 'lucide-react'
+        update-types: ['version-update:semver-major']
+      # biome 2.4 enforces noArrayIndexKey by default — breaks lint
+      - dependency-name: '@biomejs/biome'
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
+      # next 16 requires manual migration review
+      - dependency-name: 'next'
+        update-types: ['version-update:semver-major']
