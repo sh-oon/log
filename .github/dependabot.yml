@@ -3,18 +3,25 @@ updates:
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'weekly'
+      interval: 'monthly'
     labels:
       - 'dependencies'
       - 'github-actions'
+    groups:
+      actions:
+        patterns: ['*']
 
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'weekly'
+      interval: 'monthly'
     labels:
       - 'dependencies'
     open-pull-requests-limit: 5
+    # minor·patch는 PR 하나로 묶고, major는 패키지별로 따로 받는다
+    groups:
+      minor-and-patch:
+        update-types: ['minor', 'patch']
     ignore:
       # lucide-react v1 renamed/removed brand icons (e.g. "github") — breaks build
       - dependency-name: 'lucide-react'
